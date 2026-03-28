@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI DevOps Copilot</title>
+</head>
+<body style="background:black;color:white;font-family:Arial">
+
+<h1>🚀 AI DevOps Copilot</h1>
+
+<button onclick="loadLogs()">Show Logs</button>
+<button onclick="analyze()">Analyze Logs</button>
+
+<pre id="output"></pre>
+
+<script>
+async function loadLogs() {
+    let res = await fetch('/logs');
+    let data = await res.json();
+    document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+}
+
+async function analyze() {
+    let res = await fetch('/analyze');
+    let data = await res.json();
+    document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
